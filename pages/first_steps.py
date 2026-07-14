@@ -39,7 +39,12 @@ with tab1:
             st.write("**Make sure to read through the entire document before proceeding to the next steps.**")
 
     st.markdown("---")
-    pdf_viewer("utils/assets/s41596-018-0119-1.pdf", width="100%", render_text=True)
+    # render_text=True adds a per-page selectable text layer that roughly doubles
+    # render time on this 27-page PDF and re-fires on every Streamlit rerun. The
+    # download button and nature.com link above already cover text access, so the
+    # inline viewer only needs to be readable, not selectable.
+    # ponytail: renders all 27 pages; add pages_to_render=[...] for a preview-only view if still slow
+    pdf_viewer("utils/assets/s41596-018-0119-1.pdf", width="100%")
 
 with tab2:
     # Step 2: Video Demonstration of INFOGEST Protocol
