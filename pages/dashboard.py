@@ -121,27 +121,24 @@ with st.sidebar:
 
     else:
         # Idle state: show timer inputs and the Start button
-        # init values
-        hours = 0
-        minutes = 0
-        seconds = 0
+        # Preset pills row. A callback writes the input_* session_state before
+        # the number_input widgets are built — passing value= here is ignored by
+        # Streamlit once those widget keys already exist in session_state.
+        presets = {"2 min": (0, 2, 0), "120 min": (2, 0, 0)}
 
-        # Preset pills row
-        option = ["2 min", "120 min"]
-        selection = st.pills("Duration", option, selection_mode="single")
-        if selection == "2 min":
-            hours = 0
-            minutes = 2
-            seconds = 0
-        if selection == "120 min":
-            hours = 2
-            minutes = 0
-            seconds = 0
+        def apply_preset():
+            h, m, s = presets.get(st.session_state.duration_preset, (0, 0, 0))
+            st.session_state.input_hours = h
+            st.session_state.input_minutes = m
+            st.session_state.input_seconds = s
+
+        st.pills("Duration", list(presets), selection_mode="single",
+                 key="duration_preset", on_change=apply_preset)
 
         cols = st.columns([1, 1, 1])
-        cols[0].number_input("Hours", min_value=0, max_value=99, key="input_hours", value=hours, step=1)
-        cols[1].number_input("Minutes", min_value=0, max_value=59, key="input_minutes", value=minutes, step=1)
-        cols[2].number_input("Seconds", min_value=0, max_value=59, key="input_seconds", value=seconds, step=1)
+        cols[0].number_input("Hours", min_value=0, max_value=99, key="input_hours", step=1)
+        cols[1].number_input("Minutes", min_value=0, max_value=59, key="input_minutes", step=1)
+        cols[2].number_input("Seconds", min_value=0, max_value=59, key="input_seconds", step=1)
         if st.button("Start", on_click=start_timer, type="primary"):
             pass
 
