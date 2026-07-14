@@ -204,54 +204,66 @@ with st.container(border=True):
 
 st.write("---")
 
-# ── Section 5: Enzyme Inactivation ───────────────────────────────────────────
-st.header("5. :material/whatshot: Enzyme Inactivation")
+# ── Section 5: Methanol Precipitation ────────────────────────────────────────
+st.header("5. :material/ac_unit: Methanol Precipitation")
+st.caption("Stops digestion, precipitates proteins & prepares pellets — replaces heat inactivation")
+
+st.markdown("""
+Methanol precipitation is now used **instead of heat inactivation**. It stops the
+digestion, precipitates the proteins, and yields freeze-dried pellets for
+downstream analysis.
+""")
 
 st.warning(
-    "**Microalgae samples:** Skip this entire section. Proceed directly to "
-    "Centrifugation.",
+    "**Microalgae samples:** Validate the inactivation method with your supervisor "
+    "(**heat**, **methanol precipitation**, or **none**) before proceeding.",
     icon=":material/eco:"
 )
 
-st.markdown("""
-1. Set the water bath in Room **D11.1-3** (Patrick's lab) to **85 °C**.
-   Allow approximately 30 minutes to stabilise.
-2. Verify the temperature using the pH meter probe from the Chem lab.
-3. Place food samples in the water bath for **15 minutes**, then transfer
-   immediately onto ice.
+with st.container(border=True):
+    st.markdown("##### 🧪 Fractioning")
+    st.markdown("""
+1. Prepare labelled containers in advance.
+2. After intestinal incubation, stop shaking and aliquot approximately **3/8**
+   of each sample into labelled **full-digest tubes**. Freeze immediately.
+3. Carry the remaining fraction through the methanol precipitation below.
+""")
+
+with st.container(border=True):
+    st.markdown("##### ❄️ Protocol after INFOGEST")
+    st.markdown("""
+1. Add **ice-cold methanol** (**4× the volume** of the digested sample).
+2. Incubate the samples at **−20 °C for 1 hour**.
+3. Centrifuge at **4,000 × g for 15 minutes** in a pre-cooled centrifuge (**4 °C**).
+4. Remove the supernatant (store for further analysis at **−20 °C**), leaving
+   **1/6** of the supernatant volume in the tube.
+   > *Example:* if you added 30 mL of methanol, leave 5 mL of supernatant behind
+   > (there may be an interphase).
+5. Resuspend the pellet in additional **methanol** (same volume as the one left
+   behind in step 4).
+   > *Example:* if you initially added 30 mL of methanol, now add 5 mL of methanol.
+6. Centrifuge for **10 minutes at 4,000 × g and 4 °C**.
+7. Remove **all** of the supernatant with a pipette.
+8. **Repeat steps 5–7.**
+9. Freeze the pellets in a **−80 °C** freezer.
+10. **Freeze-dry** the pellets.
 """)
 
 st.info(
-    "**Unsure about your sample type?** Discuss heating conditions with "
-    "Fengzheng or Thomas before proceeding.",
-    icon=":material/help:"
+    "The volume of methanol is not given as a fixed number — the digested sample "
+    "volume depends on the downstream experiment. Always add **4× the digested "
+    "sample volume** of ice-cold methanol.",
+    icon=":material/science:"
 )
 
-st.write("---")
-
-# ── Section 6: Centrifugation ─────────────────────────────────────────────────
-st.header("6. :material/speed: Centrifugation")
-
-st.markdown("""
-1. Prepare labelled containers in advance.
-2. Pre-cool the large centrifuge in the microbiology lab to **4 °C**
-   (~15 minutes).
-3. After intestinal incubation, stop shaking and aliquot approximately **3/8**
-   of each sample into labelled **full-digest tubes**.
-4. Centrifuge the remaining fraction at **10,000 × g, 4 °C, for 30 minutes**.
-   Balance the centrifuge rotor properly before starting.
-5. Transfer the supernatant to labelled containers; keep the pellet in the
-   original digestion tube.
-6. Tape together the corresponding full-digest, supernatant, and pellet tubes.
-   Label with name, date, and content. Freeze immediately.
-""")
+st.write("")
 
 fraction_df = pd.DataFrame({
-    "Fraction": ["Full digest", "Supernatant", "Pellet"],
+    "Fraction": ["Full digest", "Supernatant (methanol)", "Pellet"],
     "Approx. volume": ["≈ 3/8 of total", "≈ 5/8 of total", "Remainder"],
-    "Container": ["Full-digest tube", "Labelled conical tube", "Original digestion tube"],
-    "Short-term storage": ["−20 °C", "−20 °C", "−20 °C"],
-    "Long-term storage": ["−80 °C", "−80 °C", "−80 °C"],
+    "Processing": ["Frozen as-is", "Stored for analysis", "Methanol-washed ×2, freeze-dried"],
+    "Short-term storage": ["−20 °C", "−20 °C", "−80 °C"],
+    "Long-term storage": ["−80 °C", "−20 °C", "−80 °C"],
 })
 st.table(fraction_df)
 

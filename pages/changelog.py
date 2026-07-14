@@ -8,6 +8,7 @@ st.title("🧑🏽‍💻 Changelog")
 st.markdown("### Changelog for July 2026")
 st.markdown("""
 *Update July 14th*
+- **Quick Start Protocol**: replaced the **Enzyme Inactivation** (85 °C heat) and **Centrifugation** sections with a single **Methanol Precipitation** section (ice-cold methanol precipitation → freeze-dried pellets), keeping the full-digest / supernatant / pellet fractioning. Microalgae samples should validate the method (heat / methanol / none) with their supervisor.
 - **Maintenance**: updated dependencies to their latest compatible versions — Streamlit `1.42.2` → `1.59.2`, streamlit-pdf-viewer `0.0.21` → `0.0.29`, fpdf2 `2.8.2` → `2.8.7`.
 - Removed two unused dependencies (`streamlit-extras`, `lucide`) from the requirements.
 - Kept the `numpy` / `pyarrow` version caps that prevent the Streamlit Cloud segfault.
