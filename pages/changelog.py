@@ -5,6 +5,14 @@ st.set_page_config(layout="centered", page_title="Changelog")
 
 st.title("🧑🏽‍💻 Changelog")
 
+st.markdown("### Changelog for July 2026")
+st.markdown("""
+*Update July 14th*
+- **Maintenance**: updated dependencies to their latest compatible versions — Streamlit `1.42.2` → `1.59.2`, streamlit-pdf-viewer `0.0.21` → `0.0.29`, fpdf2 `2.8.2` → `2.8.7`.
+- Removed two unused dependencies (`streamlit-extras`, `lucide`) from the requirements.
+- Kept the `numpy` / `pyarrow` version caps that prevent the Streamlit Cloud segfault.
+""")
+
 st.markdown("### Changelog for April 2026")
 st.markdown("""
 *Update April 28th*
