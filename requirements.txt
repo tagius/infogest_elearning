@@ -5,3 +5,8 @@ streamlit-pdf-viewer==0.0.21
 lucide
 streamlit_autorefresh
 pandas~=2.2.3
+# Cap binary/C-extension deps: pandas 2.2.3 and streamlit 1.42.2 declare no upper
+# bound on these, so a fresh Streamlit Cloud reinstall drifted onto numpy 2.5.1 /
+# pyarrow 25 whose ABI the pinned pandas wheel wasn't built against -> segfault.
+numpy<2.5
+pyarrow<19
