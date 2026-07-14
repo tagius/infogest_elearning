@@ -267,6 +267,26 @@ fraction_df = pd.DataFrame({
 })
 st.table(fraction_df)
 
+st.write("")
+
+# ── Alternative: Heat Inactivation (collapsed) ───────────────────────────────
+with st.expander(":material/whatshot: Alternative method for enzyme inactivation (heat)", expanded=False):
+    st.markdown("""
+Heat inactivation is the **previous method**, kept here as an alternative. Discuss
+with your supervisor before using it instead of methanol precipitation.
+
+1. Set the water bath in Room **D11.1-3** (Patrick's lab) to **85 °C**.
+   Allow approximately 30 minutes to stabilise.
+2. Verify the temperature using the pH meter probe from the Chem lab.
+3. Place food samples in the water bath for **15 minutes**, then transfer
+   immediately onto ice.
+""")
+    st.info(
+        "**Unsure about your sample type?** Discuss heating conditions with "
+        "Fengzheng or Thomas before proceeding.",
+        icon=":material/help:"
+    )
+
 st.write("---")
 
 # ── Footer ────────────────────────────────────────────────────────────────────
